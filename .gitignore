@@ -1,0 +1,6 @@
+node_modules/
+dist/
+com.wdz.rdp-deck.sdPlugin/bin/
+com.wdz.rdp-deck.sdPlugin/logs/
+*.log
+.DS_Store

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+  <rect width="144" height="144" rx="18" fill="#111722"/>
+  <rect x="2" y="2" width="140" height="140" rx="16" fill="none" stroke="#334155" stroke-width="2.5"/>
+  <text x="72" y="84" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="56" font-weight="800" fill="#64748B" text-anchor="middle">0</text>
+  <text x="72" y="116" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#475569" text-anchor="middle" letter-spacing="1.2">NO DEVICES</text>
+</svg>

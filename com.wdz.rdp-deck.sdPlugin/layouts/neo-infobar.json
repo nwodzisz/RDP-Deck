@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "com.wdz.rdp-deck.neo-infobar",
+  "controller": "Neo",
+  "items": [
+    {
+      "type": "pixmap",
+      "key": "icon",
+      "rect": [8, 9, 32, 32]
+    },
+    {
+      "type": "text",
+      "key": "title",
+      "rect": [48, 6, 178, 20],
+      "alignment": "left",
+      "color": "#FFFFFF",
+      "font": {
+        "size": 13,
+        "weight": 700
+      }
+    },
+    {
+      "type": "text",
+      "key": "subtitle",
+      "rect": [48, 27, 178, 17],
+      "alignment": "left",
+      "color": "#60CDFF",
+      "font": {
+        "size": 11,
+        "weight": 500
+      }
+    }
+  ]
+}

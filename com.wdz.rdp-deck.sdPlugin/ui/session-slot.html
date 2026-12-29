@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connected Device Slot</title>
+    <link rel="stylesheet" href="sdpi.css" />
+  </head>
+  <body>
+    <div class="sdpi-item">
+      <div class="sdpi-label">Slot Order</div>
+      <div class="sdpi-field">
+        <select id="slotMode">
+          <option value="auto">Automatic (top-left → bottom-right)</option>
+          <option value="manual">Manual slot number</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sdpi-item hidden" id="slotNumberRow">
+      <div class="sdpi-label">Slot Number</div>
+      <div class="sdpi-field">
+        <input id="slotNumber" type="number" min="1" max="32" step="1" value="1" />
+      </div>
+    </div>
+
+    <div class="sdpi-item">
+      <div class="sdpi-label">Long Press</div>
+      <div class="sdpi-field">
+        <select id="longPressAction">
+          <option value="cycle-monitor">Move to next monitor (hold 0.5s)</option>
+          <option value="close-session">Close / disconnect session (hold 0.5s)</option>
+          <option value="none">Disabled</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sdpi-item">
+      <div class="sdpi-label">Pinned Devices</div>
+      <div class="sdpi-field">
+        <label class="checkbox-row">
+          <input id="hidePinnedOnSameScreen" type="checkbox" checked />
+          <span>Hide devices already pinned on this screen</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="sdpi-item">
+      <div class="sdpi-label">Empty Slot</div>
+      <div class="sdpi-field">
+        <select id="emptyAction">
+          <option value="connection-center">Open Connection Center</option>
+          <option value="none">Do nothing</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sdpi-item">
+      <div class="sdpi-label">Appearance</div>
+      <div class="sdpi-field">
+        <label class="checkbox-row">
+          <input id="hideEmptyLabel" type="checkbox" />
+          <span>Hide "Slot / IDLE" label when empty</span>
+        </label>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="sdpi-item">
+      <div class="sdpi-label">Refresh Rate</div>
+      <div class="sdpi-field">
+        <select id="pollIntervalMs">
+          <option value="1000">Every 1 second</option>
+          <option value="2000">Every 2 seconds (recommended)</option>
+          <option value="3000">Every 3 seconds</option>
+          <option value="5000">Every 5 seconds</option>
+          <option value="10000">Every 10 seconds</option>
+        </select>
+      </div>
+    </div>
+    <p class="sdpi-help">
+      Short press focuses the desktop. Hold (0.5s) runs the selected Long Press action. Refresh rate
+      applies across all RDP Deck keys.
+    </p>
+
+    <script src="sdpi-common.js"></script>
+    <script>
+      const slotModeEl = document.getElementById("slotMode");
+      const slotNumberRowEl = document.getElementById("slotNumberRow");
+      const slotNumberEl = document.getElementById("slotNumber");
+      const longPressActionEl = document.getElementById("longPressAction");
+      const hidePinnedEl = document.getElementById("hidePinnedOnSameScreen");
+      const emptyActionEl = document.getElementById("emptyAction");
+      const hideEmptyLabelEl = document.getElementById("hideEmptyLabel");
+      const pollIntervalEl = document.getElementById("pollIntervalMs");
+
+      function syncVisibility() {
+        slotNumberRowEl.classList.toggle("hidden", slotModeEl.value !== "manual");
+      }
+
+      StreamDeckPI.onReady((settings, globalSettings) => {
+        slotModeEl.value = settings.slotMode === "manual" ? "manual" : "auto";
+        slotNumberEl.value = String(Math.max(1, Number(settings.slotNumber) || 1));
+        const lp = settings.longPressAction;
+        longPressActionEl.value =
+          lp === "none" || lp === "close-session" ? lp : "cycle-monitor";
+        hidePinnedEl.checked = settings.hidePinnedOnSameScreen !== false;
+        emptyActionEl.value = settings.emptyAction === "none" ? "none" : "connection-center";
+        hideEmptyLabelEl.checked = Boolean(settings.hideEmptyLabel);
+        pollIntervalEl.value = String(Number(globalSettings.pollIntervalMs) || 2000);
+        syncVisibility();
+      });
+
+      slotModeEl.addEventListener("change", () => {
+        syncVisibility();
+        StreamDeckPI.setSettings({ slotMode: slotModeEl.value });
+      });
+
+      slotNumberEl.addEventListener("change", () => {
+        const val = Math.min(32, Math.max(1, Math.floor(Number(slotNumberEl.value) || 1)));
+        slotNumberEl.value = String(val);
+        StreamDeckPI.setSettings({ slotNumber: val });
+      });
+
+      longPressActionEl.addEventListener("change", () => {
+        StreamDeckPI.setSettings({ longPressAction: longPressActionEl.value });
+      });
+
+      hidePinnedEl.addEventListener("change", () => {
+        StreamDeckPI.setSettings({ hidePinnedOnSameScreen: hidePinnedEl.checked });
+      });
+
+      emptyActionEl.addEventListener("change", () => {
+        StreamDeckPI.setSettings({ emptyAction: emptyActionEl.value });
+      });
+
+      hideEmptyLabelEl.addEventListener("change", () => {
+        StreamDeckPI.setSettings({ hideEmptyLabel: hideEmptyLabelEl.checked });
+      });
+
+      pollIntervalEl.addEventListener("change", () => {
+        StreamDeckPI.setGlobalSettings({ pollIntervalMs: Number(pollIntervalEl.value) || 2000 });
+      });
+    </script>
+  </body>
+</html>

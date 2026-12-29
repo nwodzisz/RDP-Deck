@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pinned Device</title>
+    <link rel="stylesheet" href="sdpi.css" />
+  </head>
+  <body>
+    <div class="sdpi-item">
+      <div class="sdpi-label">Device</div>
+      <div class="sdpi-field">
+        <div class="inline-row">
+          <select id="bookmarkSelect">
+            <option value="">Loading saved devices…</option>
+          </select>
+          <button id="refreshBookmarks" class="sdpi-button" type="button" title="Refresh saved devices">
+            Refresh
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="sdpi-item">
+      <div class="sdpi-label">Custom Label</div>
+      <div class="sdpi-field">
+        <input id="customLabel" type="text" placeholder="Use device name" maxlength="40" />
+      </div>
+    </div>
+
+    <div class="sdpi-item">
+      <div class="sdpi-label">Long Press</div>
+      <div class="sdpi-field">
+        <select id="longPressAction">
+          <option value="cycle-monitor">Move to next monitor (hold 0.5s)</option>
+          <option value="close-session">Close / disconnect session (hold 0.5s)</option>
+          <option value="none">Disabled</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="sdpi-item">
+      <div class="sdpi-label">Refresh Rate</div>
+      <div class="sdpi-field">
+        <select id="pollIntervalMs">
+          <option value="1000">Every 1 second</option>
+          <option value="2000">Every 2 seconds (recommended)</option>
+          <option value="3000">Every 3 seconds</option>
+          <option value="5000">Every 5 seconds</option>
+          <option value="10000">Every 10 seconds</option>
+        </select>
+      </div>
+    </div>
+    <p class="sdpi-help" id="statusHint">
+      Press when offline to connect via Windows App. When connected, short press focuses the window
+      and hold (0.5s) moves it to the next monitor.
+    </p>
+
+    <script src="sdpi-common.js"></script>
+    <script>
+      const bookmarkSelectEl = document.getElementById("bookmarkSelect");
+      const refreshBookmarksEl = document.getElementById("refreshBookmarks");
+      const customLabelEl = document.getElementById("customLabel");
+      const longPressActionEl = document.getElementById("longPressAction");
+      const pollIntervalEl = document.getElementById("pollIntervalMs");
+      const statusHintEl = document.getElementById("statusHint");
+
+      let currentBookmarks = [];
+      let latestSettings = {};
+      let requestedInitialBookmarks = false;
+
+      function formatBookmarkLabel(bm) {
+        if (bm.username) {
+          return `${bm.name} (${bm.username})`;
+        }
+        return bm.name;
+      }
+
+      function populateDropdown(bookmarks, errorText) {
+        currentBookmarks = Array.isArray(bookmarks) ? bookmarks : [];
+        bookmarkSelectEl.innerHTML = "";
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = currentBookmarks.length > 0 ? "Select a device…" : "No saved devices found";
+        bookmarkSelectEl.appendChild(placeholder);
+
+        let matchedValue = "";
+        for (const bm of currentBookmarks) {
+          const opt = document.createElement("option");
+          opt.value = bm.id;
+          opt.textContent = formatBookmarkLabel(bm);
+          bookmarkSelectEl.appendChild(opt);
+          if (latestSettings.bookmarkId && latestSettings.bookmarkId === bm.id) {
+            matchedValue = bm.id;
+          }
+        }
+
+        if (!matchedValue && latestSettings.deviceName) {
+          const fallback = currentBookmarks.find(
+            (bm) =>
+              bm.name === latestSettings.deviceName &&
+              Number(bm.matchIndex || 1) === Number(latestSettings.matchIndex || 1),
+          );
+          if (fallback) {
+            matchedValue = fallback.id;
+          }
+        }
+
+        bookmarkSelectEl.value = matchedValue;
+
+        if (errorText) {
+          statusHintEl.textContent = errorText;
+        } else {
+          statusHintEl.textContent =
+            "Press when offline to connect via Windows App. When connected, short press focuses the window and hold (0.5s) moves it to the next monitor.";
+        }
+      }
+
+      StreamDeckPI.onReady((settings, globalSettings) => {
+        latestSettings = settings || {};
+        if (document.activeElement !== customLabelEl) {
+          customLabelEl.value = latestSettings.customLabel || "";
+        }
+        const lp = latestSettings.longPressAction;
+        longPressActionEl.value =
+          lp === "none" || lp === "close-session" ? lp : "cycle-monitor";
+        pollIntervalEl.value = String(Number(globalSettings.pollIntervalMs) || 2000);
+
+        if (currentBookmarks.length > 0) {
+          populateDropdown(currentBookmarks);
+        } else if (!requestedInitialBookmarks) {
+          requestedInitialBookmarks = true;
+          StreamDeckPI.sendToPlugin({ event: "getBookmarks", refresh: false });
+        }
+      });
+
+      StreamDeckPI.onPluginMessage((payload) => {
+        if (payload && payload.event === "bookmarks") {
+          populateDropdown(payload.bookmarks, payload.error);
+        }
+      });
+
+      bookmarkSelectEl.addEventListener("change", () => {
+        const selectedId = bookmarkSelectEl.value;
+        if (!selectedId) {
+          StreamDeckPI.setSettings({
+            bookmarkId: "",
+            deviceName: "",
+            username: "",
+            matchIndex: 1,
+          });
+          return;
+        }
+
+        const bm = currentBookmarks.find((b) => b.id === selectedId);
+        if (!bm) return;
+
+        StreamDeckPI.setSettings({
+          bookmarkId: bm.id,
+          deviceName: bm.name,
+          username: bm.username || "",
+          matchIndex: bm.matchIndex || 1,
+        });
+      });
+
+      refreshBookmarksEl.addEventListener("click", () => {
+        bookmarkSelectEl.innerHTML = '<option value="">Refreshing…</option>';
+        StreamDeckPI.sendToPlugin({ event: "getBookmarks", refresh: true });
+      });
+
+      customLabelEl.addEventListener("input", () => {
+        StreamDeckPI.setSettings({ customLabel: customLabelEl.value });
+      });
+
+      longPressActionEl.addEventListener("change", () => {
+        StreamDeckPI.setSettings({ longPressAction: longPressActionEl.value });
+      });
+
+      pollIntervalEl.addEventListener("change", () => {
+        StreamDeckPI.setGlobalSettings({ pollIntervalMs: Number(pollIntervalEl.value) || 2000 });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connected Devices Count</title>
+    <link rel="stylesheet" href="sdpi.css" />
+  </head>
+  <body>
+    <div class="sdpi-item">
+      <div class="sdpi-label">On Press</div>
+      <div class="sdpi-field">
+        <select id="pressAction">
+          <option value="connection-center">Open Connection Center</option>
+          <option value="refresh">Refresh connected sessions now</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="sdpi-item">
+      <div class="sdpi-label">Refresh Rate</div>
+      <div class="sdpi-field">
+        <select id="pollIntervalMs">
+          <option value="1000">Every 1 second</option>
+          <option value="2000">Every 2 seconds (recommended)</option>
+          <option value="3000">Every 3 seconds</option>
+          <option value="5000">Every 5 seconds</option>
+          <option value="10000">Every 10 seconds</option>
+        </select>
+      </div>
+    </div>
+    <p class="sdpi-help">
+      Refresh rate applies across all RDP Deck keys.
+    </p>
+
+    <script src="sdpi-common.js"></script>
+    <script>
+      const pressActionEl = document.getElementById("pressAction");
+      const pollIntervalEl = document.getElementById("pollIntervalMs");
+
+      StreamDeckPI.onReady((settings, globalSettings) => {
+        pressActionEl.value = settings.pressAction === "refresh" ? "refresh" : "connection-center";
+        pollIntervalEl.value = String(Number(globalSettings.pollIntervalMs) || 2000);
+      });
+
+      pressActionEl.addEventListener("change", () => {
+        StreamDeckPI.setSettings({ pressAction: pressActionEl.value });
+      });
+
+      pollIntervalEl.addEventListener("change", () => {
+        StreamDeckPI.setGlobalSettings({ pollIntervalMs: Number(pollIntervalEl.value) || 2000 });
+      });
+    </script>
+  </body>
+</html>

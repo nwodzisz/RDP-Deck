@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+  <rect width="144" height="144" rx="18" fill="#0E1420"/>
+  <rect x="2" y="2" width="140" height="140" rx="16" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <rect x="18" y="48" width="108" height="32" rx="10" fill="#142138" stroke="#0086F0" stroke-width="2.5"/>
+  <circle cx="36" cy="64" r="6" fill="#0086F0"/>
+  <circle cx="36" cy="64" r="2.6" fill="#60CDFF"/>
+  <rect x="52" y="59" width="58" height="10" rx="4" fill="#94A3B8"/>
+  <text x="72" y="112" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#94A3B8" text-anchor="middle">Neo Infobar</text>
+</svg>

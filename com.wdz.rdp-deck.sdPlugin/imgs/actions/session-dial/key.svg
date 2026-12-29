@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="144" viewBox="0 0 144 144">
+  <rect width="144" height="144" rx="18" fill="#0E1420"/>
+  <rect x="2" y="2" width="140" height="140" rx="16" fill="none" stroke="#1E293B" stroke-width="2"/>
+  <circle cx="72" cy="56" r="26" fill="none" stroke="#0086F0" stroke-width="4"/>
+  <path d="M72 56L89 41" stroke="#60CDFF" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="72" cy="56" r="4" fill="#F8FAFC"/>
+  <text x="72" y="110" font-family="-apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#94A3B8" text-anchor="middle">Devices Dial</text>
+</svg>

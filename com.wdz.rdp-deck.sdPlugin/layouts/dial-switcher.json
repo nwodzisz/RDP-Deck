@@ -1,0 +1,55 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/layout.json",
+  "id": "com.wdz.rdp-deck.dial-switcher",
+  "items": [
+    {
+      "type": "pixmap",
+      "key": "icon",
+      "rect": [12, 14, 44, 44]
+    },
+    {
+      "type": "text",
+      "key": "status",
+      "rect": [64, 10, 74, 18],
+      "alignment": "left",
+      "color": "#60CDFF",
+      "font": {
+        "size": 11,
+        "weight": 700
+      }
+    },
+    {
+      "type": "text",
+      "key": "pager",
+      "rect": [140, 10, 48, 18],
+      "alignment": "right",
+      "color": "#94A3B8",
+      "font": {
+        "size": 11,
+        "weight": 600
+      }
+    },
+    {
+      "type": "text",
+      "key": "title",
+      "rect": [64, 30, 126, 26],
+      "alignment": "left",
+      "color": "#FFFFFF",
+      "font": {
+        "size": 16,
+        "weight": 700
+      }
+    },
+    {
+      "type": "text",
+      "key": "value",
+      "rect": [12, 68, 176, 22],
+      "alignment": "center",
+      "color": "#94A3B8",
+      "font": {
+        "size": 13,
+        "weight": 600
+      }
+    }
+  ]
+}

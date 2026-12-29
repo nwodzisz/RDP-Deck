@@ -1,0 +1,125 @@
+{
+  "$schema": "https://schemas.elgato.com/streamdeck/plugins/manifest.json",
+  "UUID": "com.wdz.rdp-deck",
+  "Name": "RDP Deck",
+  "Category": "RDP Deck",
+  "CategoryIcon": "imgs/plugin/category",
+  "Author": "WDZ",
+  "URL": "https://github.com/nwodzisz/RDP-Deck",
+  "Description": "Dynamically displays your connected Microsoft Windows App (RDP) devices on Stream Deck, lets you pin favorite PCs, cycle monitors, and switch sessions across macOS Spaces.",
+  "Icon": "imgs/plugin/icon",
+  "Version": "1.0.0.0",
+  "SDKVersion": 3,
+  "Software": {
+    "MinimumVersion": "7.6"
+  },
+  "Nodejs": {
+    "Version": "24"
+  },
+  "OS": [
+    {
+      "Platform": "mac",
+      "MinimumVersion": "14"
+    }
+  ],
+  "CodePath": "bin/plugin.js",
+  "Actions": [
+    {
+      "UUID": "com.wdz.rdp-deck.session-slot",
+      "Name": "Connected Device Slot",
+      "Tooltip": "Shows one connected Windows App device. Short press to focus; hold (0.5s) to move monitors or close session.",
+      "SupportURL": "https://github.com/nwodzisz/RDP-Deck/issues",
+      "Icon": "imgs/actions/session-slot/icon",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "PropertyInspectorPath": "ui/session-slot.html",
+      "States": [
+        {
+          "Image": "imgs/actions/session-slot/key",
+          "TitleAlignment": "middle"
+        }
+      ]
+    },
+    {
+      "UUID": "com.wdz.rdp-deck.pinned-device",
+      "Name": "Pinned Device",
+      "Tooltip": "Pin one saved Windows App device whether online or offline. Press to connect or focus; hold (0.5s) while connected to move monitors or close.",
+      "SupportURL": "https://github.com/nwodzisz/RDP-Deck/issues",
+      "Icon": "imgs/actions/pinned-device/icon",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "PropertyInspectorPath": "ui/pinned-device.html",
+      "States": [
+        {
+          "Image": "imgs/actions/pinned-device/key",
+          "TitleAlignment": "middle"
+        }
+      ]
+    },
+    {
+      "UUID": "com.wdz.rdp-deck.session-count",
+      "Name": "Connected Devices Count",
+      "Tooltip": "Shows how many Windows App devices are currently connected. Press to open Connection Center or refresh.",
+      "SupportURL": "https://github.com/nwodzisz/RDP-Deck/issues",
+      "Icon": "imgs/actions/session-count/icon",
+      "Controllers": [
+        "Keypad"
+      ],
+      "UserTitleEnabled": false,
+      "PropertyInspectorPath": "ui/session-count.html",
+      "States": [
+        {
+          "Image": "imgs/actions/session-count/key",
+          "TitleAlignment": "middle"
+        }
+      ]
+    },
+    {
+      "UUID": "com.wdz.rdp-deck.session-dial",
+      "Name": "Connected Devices Dial",
+      "Tooltip": "Rotate to browse live Windows App devices, push to focus, tap to move monitors, hold touch strip to close session.",
+      "SupportURL": "https://github.com/nwodzisz/RDP-Deck/issues",
+      "Icon": "imgs/actions/session-dial/icon",
+      "Controllers": [
+        "Encoder"
+      ],
+      "UserTitleEnabled": false,
+      "PropertyInspectorPath": "ui/session-dial.html",
+      "Encoder": {
+        "layout": "layouts/dial-switcher.json",
+        "TriggerDescription": {
+          "Rotate": "Select device",
+          "Push": "Focus device",
+          "Touch": "Move to next monitor",
+          "LongTouch": "Close session"
+        }
+      },
+      "States": [
+        {
+          "Image": "imgs/actions/session-dial/key"
+        }
+      ]
+    },
+    {
+      "UUID": "com.wdz.rdp-deck.neo-infobar",
+      "Name": "Connected Devices Infobar",
+      "Tooltip": "Shows connected Windows App device count and scrolling names on the Stream Deck Neo Infobar.",
+      "SupportURL": "https://github.com/nwodzisz/RDP-Deck/issues",
+      "Icon": "imgs/actions/neo-infobar/icon",
+      "Controllers": [
+        "Neo"
+      ],
+      "UserTitleEnabled": false,
+      "PropertyInspectorPath": "ui/neo-infobar.html",
+      "States": [
+        {
+          "Image": "imgs/actions/neo-infobar/key"
+        }
+      ]
+    }
+  ]
+}

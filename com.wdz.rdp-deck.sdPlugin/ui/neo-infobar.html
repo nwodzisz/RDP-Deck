@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connected Devices Infobar</title>
+    <link rel="stylesheet" href="sdpi.css" />
+  </head>
+  <body>
+    <div class="sdpi-item">
+      <div class="sdpi-label">Display</div>
+      <div class="sdpi-field">
+        <label class="checkbox-row">
+          <input id="showDeviceNames" type="checkbox" checked />
+          <span>Show connected device names</span>
+        </label>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="sdpi-item">
+      <div class="sdpi-label">Refresh Rate</div>
+      <div class="sdpi-field">
+        <select id="pollIntervalMs">
+          <option value="1000">Every 1 second</option>
+          <option value="2000">Every 2 seconds (recommended)</option>
+          <option value="3000">Every 3 seconds</option>
+          <option value="5000">Every 5 seconds</option>
+          <option value="10000">Every 10 seconds</option>
+        </select>
+      </div>
+    </div>
+    <p class="sdpi-help">
+      Displays your live connected Windows App device count and names on the Stream Deck Neo
+      Infobar.
+    </p>
+
+    <script src="sdpi-common.js"></script>
+    <script>
+      const showDeviceNamesEl = document.getElementById("showDeviceNames");
+      const pollIntervalEl = document.getElementById("pollIntervalMs");
+
+      StreamDeckPI.onReady((settings, globalSettings) => {
+        showDeviceNamesEl.checked = settings.showDeviceNames !== false;
+        pollIntervalEl.value = String(Number(globalSettings.pollIntervalMs) || 2000);
+      });
+
+      showDeviceNamesEl.addEventListener("change", () => {
+        StreamDeckPI.setSettings({ showDeviceNames: showDeviceNamesEl.checked });
+      });
+
+      pollIntervalEl.addEventListener("change", () => {
+        StreamDeckPI.setGlobalSettings({ pollIntervalMs: Number(pollIntervalEl.value) || 2000 });
+      });
+    </script>
+  </body>
+</html>

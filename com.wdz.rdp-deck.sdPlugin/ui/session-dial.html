@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connected Devices Dial</title>
+    <link rel="stylesheet" href="sdpi.css" />
+  </head>
+  <body>
+    <div class="sdpi-item">
+      <div class="sdpi-label">Refresh Rate</div>
+      <div class="sdpi-field">
+        <select id="pollIntervalMs">
+          <option value="1000">Every 1 second</option>
+          <option value="2000">Every 2 seconds (recommended)</option>
+          <option value="3000">Every 3 seconds</option>
+          <option value="5000">Every 5 seconds</option>
+          <option value="10000">Every 10 seconds</option>
+        </select>
+      </div>
+    </div>
+    <p class="sdpi-help">
+      Rotate the dial to cycle active devices, push to focus (or open Connection Center when idle),
+      tap the touch strip to move to the next monitor, or hold the touch strip to close the session.
+    </p>
+
+    <script src="sdpi-common.js"></script>
+    <script>
+      const pollIntervalEl = document.getElementById("pollIntervalMs");
+
+      StreamDeckPI.onReady((_settings, globalSettings) => {
+        pollIntervalEl.value = String(Number(globalSettings.pollIntervalMs) || 2000);
+      });
+
+      pollIntervalEl.addEventListener("change", () => {
+        StreamDeckPI.setGlobalSettings({ pollIntervalMs: Number(pollIntervalEl.value) || 2000 });
+      });
+    </script>
+  </body>
+</html>
