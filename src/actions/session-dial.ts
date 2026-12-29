@@ -3,6 +3,7 @@ import streamDeck, {
   type DialAction,
   type DialDownEvent,
   type DialRotateEvent,
+  type DidReceiveSettingsEvent,
   SingletonAction,
   type TouchTapEvent,
   type WillAppearEvent,
@@ -47,7 +48,13 @@ export class SessionDialAction extends SingletonAction<DialSettings> {
       });
     }
 
+    await this.updateTriggerDescription(ev.action, ev.payload.settings);
     await this.renderInstance(inst, sessionManager.getSessions());
+  }
+
+  override async onDidReceiveSettings(ev: DidReceiveSettingsEvent<DialSettings>): Promise<void> {
+    if (!ev.action.isDial()) return;
+    await this.updateTriggerDescription(ev.action, ev.payload.settings);
   }
 
   override onWillDisappear(ev: WillDisappearEvent<DialSettings>): void {
@@ -107,6 +114,9 @@ export class SessionDialAction extends SingletonAction<DialSettings> {
     const inst = this.instances.get(ev.action.id);
     if (!inst || this.isBusy) return;
 
+    // Holding the touch strip does nothing unless closing has been turned on in settings.
+    if (ev.payload.hold && ev.payload.settings?.longPressAction !== "close-session") return;
+
     const sessions = sessionManager.getSessions();
     const selected = this.getSelectedSession(inst, sessions);
     if (!selected) {
@@ -146,6 +156,22 @@ export class SessionDialAction extends SingletonAction<DialSettings> {
         inst.isShowingFeedback = false;
         await this.renderInstance(inst, sessionManager.getSessions());
       }
+    }
+  }
+
+  private async updateTriggerDescription(
+    dial: DialAction<DialSettings>,
+    settings: DialSettings | undefined,
+  ): Promise<void> {
+    try {
+      await dial.setTriggerDescription({
+        rotate: "Select device",
+        push: "Focus device",
+        touch: "Move to next monitor",
+        ...(settings?.longPressAction === "close-session" ? { longTouch: "Close session" } : {}),
+      });
+    } catch (err) {
+      streamDeck.logger.error("Failed to update dial trigger descriptions:", err);
     }
   }
 

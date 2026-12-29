@@ -35,6 +35,7 @@ export type PinnedDeviceSettings = {
 
 export type DialSettings = {
   pressAction?: "focus" | "connection-center";
+  longPressAction?: "close-session" | "none";
 };
 
 export type NeoInfobarSettings = {

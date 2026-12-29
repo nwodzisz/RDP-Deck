@@ -8,6 +8,18 @@
   </head>
   <body>
     <div class="sdpi-item">
+      <div class="sdpi-label">Long Press</div>
+      <div class="sdpi-field">
+        <select id="longPressAction">
+          <option value="none">Disabled</option>
+          <option value="close-session">Close / disconnect session (hold touch strip)</option>
+        </select>
+      </div>
+    </div>
+
+    <hr class="divider" />
+
+    <div class="sdpi-item">
       <div class="sdpi-label">Refresh Rate</div>
       <div class="sdpi-field">
         <select id="pollIntervalMs">
@@ -21,15 +33,23 @@
     </div>
     <p class="sdpi-help">
       Rotate the dial to cycle active devices, push to focus (or open Connection Center when idle),
-      tap the touch strip to move to the next monitor, or hold the touch strip to close the session.
+      or tap the touch strip to move to the next monitor. Holding the touch strip runs the selected
+      Long Press action.
     </p>
 
     <script src="sdpi-common.js"></script>
     <script>
+      const longPressActionEl = document.getElementById("longPressAction");
       const pollIntervalEl = document.getElementById("pollIntervalMs");
 
-      StreamDeckPI.onReady((_settings, globalSettings) => {
+      StreamDeckPI.onReady((settings, globalSettings) => {
+        longPressActionEl.value =
+          settings.longPressAction === "close-session" ? "close-session" : "none";
         pollIntervalEl.value = String(Number(globalSettings.pollIntervalMs) || 2000);
+      });
+
+      longPressActionEl.addEventListener("change", () => {
+        StreamDeckPI.setSettings({ longPressAction: longPressActionEl.value });
       });
 
       pollIntervalEl.addEventListener("change", () => {

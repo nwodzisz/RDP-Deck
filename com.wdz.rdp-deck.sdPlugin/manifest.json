@@ -81,7 +81,7 @@
     {
       "UUID": "com.wdz.rdp-deck.session-dial",
       "Name": "Connected Devices Dial",
-      "Tooltip": "Rotate to browse live Windows App devices, push to focus, tap to move monitors, hold touch strip to close session.",
+      "Tooltip": "Rotate to browse live Windows App devices, push to focus, tap to move monitors. Holding the touch strip can close a session if enabled in settings.",
       "SupportURL": "https://github.com/nwodzisz/RDP-Deck/issues",
       "Icon": "imgs/actions/session-dial/icon",
       "Controllers": [
@@ -94,8 +94,7 @@
         "TriggerDescription": {
           "Rotate": "Select device",
           "Push": "Focus device",
-          "Touch": "Move to next monitor",
-          "LongTouch": "Close session"
+          "Touch": "Move to next monitor"
         }
       },
       "States": [

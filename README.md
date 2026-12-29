@@ -22,7 +22,7 @@ Pin a saved Windows App device to a specific key whether it's online or not. Pre
 Shows how many RDP sessions are currently open. Press it to open Connection Center, or set it to force a refresh.
 
 ### Connected Devices Dial (Stream Deck+)
-Turn the dial to scroll through active sessions, push it to focus the selected one (or open Connection Center when nothing is connected), tap the touch strip to move it to the next monitor, or hold the touch strip to close it.
+Turn the dial to scroll through active sessions, push it to focus the selected one (or open Connection Center when nothing is connected), or tap the touch strip to move it to the next monitor. Holding the touch strip does nothing by default; you can set it to close the session in settings.
 
 ### Connected Devices Infobar (Stream Deck Neo)
 Shows your live connected count on the Neo's info bar and automatically scrolls through connected device names when they don't all fit.
